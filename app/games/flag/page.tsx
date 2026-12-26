@@ -7,6 +7,7 @@ import ScrollProgress from "@/components/ui/scroll-progress";
 import CustomCursor from "@/components/ui/custom-cursor";
 import MeshBackground from "@/components/ui/mesh-background";
 import FlagGame from "@/components/games/flag-game/flag-game";
+import AdContainer from "@/components/ads/AdContainer";
 
 const pageUrl = "https://www.faizanshaikh.dev/games/flag";
 const title = "Flag Challenge | Faizan Shaikh";
@@ -72,6 +73,12 @@ export default function FlagGamePage() {
             </div>
 
             <FlagGame />
+
+            <AdContainer
+              placement="gameDetail"
+              width="narrow"
+              className="mt-12 px-0 sm:mt-16 sm:px-0"
+            />
           </div>
         </section>
       </main>

@@ -7,6 +7,7 @@ import ScrollProgress from "@/components/ui/scroll-progress";
 import CustomCursor from "@/components/ui/custom-cursor";
 import MeshBackground from "@/components/ui/mesh-background";
 import JsonToPojoTool from "@/components/tools/json-to-pojo";
+import AdContainer from "@/components/ads/AdContainer";
 
 export const metadata: Metadata = {
   title: "JSON to POJO (Java) | Dev Tools",
@@ -32,6 +33,7 @@ export default function JsonToPojoPage() {
           </Link>
         </div>
         <JsonToPojoTool />
+        <AdContainer placement="toolDetail" className="pb-12 sm:pb-16" />
       </main>
       <Footer />
     </>

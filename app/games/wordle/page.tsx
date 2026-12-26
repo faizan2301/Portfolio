@@ -7,6 +7,7 @@ import ScrollProgress from "@/components/ui/scroll-progress";
 import CustomCursor from "@/components/ui/custom-cursor";
 import MeshBackground from "@/components/ui/mesh-background";
 import WordleGame from "@/components/games/wordle/wordle-game";
+import AdContainer from "@/components/ads/AdContainer";
 
 const pageUrl = "https://www.faizanshaikh.dev/games/wordle";
 const title = "Unlimited Wordle | Faizan Shaikh";
@@ -73,6 +74,12 @@ export default function WordlePage() {
             </div>
 
             <WordleGame />
+
+            <AdContainer
+              placement="gameDetail"
+              width="narrow"
+              className="mt-12 px-0 sm:mt-16 sm:px-0"
+            />
           </div>
         </section>
       </main>

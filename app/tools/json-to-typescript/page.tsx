@@ -7,6 +7,7 @@ import ScrollProgress from "@/components/ui/scroll-progress";
 import CustomCursor from "@/components/ui/custom-cursor";
 import MeshBackground from "@/components/ui/mesh-background";
 import JsonToTypescriptTool from "@/components/tools/json-to-typescript";
+import AdContainer from "@/components/ads/AdContainer";
 
 export const metadata: Metadata = {
   title: "JSON to TypeScript | Dev Tools",
@@ -32,6 +33,7 @@ export default function JsonToTypescriptPage() {
           </Link>
         </div>
         <JsonToTypescriptTool />
+        <AdContainer placement="toolDetail" className="pb-12 sm:pb-16" />
       </main>
       <Footer />
     </>

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/ui/section-heading";
 import CyberCard from "@/components/ui/cyber-card";
 import { COLOR_UI_TOOLS } from "@/lib/tools/color-ui/catalog";
+import AdContainer from "@/components/ads/AdContainer";
 
 export const metadata: Metadata = {
   title: "Color & UI Tools | Dev Tools",
@@ -36,6 +37,8 @@ export default function ColorUiToolsHubPage() {
           }
           subtitle="Pickers, converters, palettes, gradients, shadows, radius, and glass effects."
         />
+
+        <AdContainer placement="toolsCategoryList" className="mb-10 px-0 sm:mb-12 sm:px-0" />
 
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
           {COLOR_UI_TOOLS.map((tool) => (

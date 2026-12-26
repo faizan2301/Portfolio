@@ -3,6 +3,9 @@ import { Orbitron, Share_Tech_Mono, JetBrains_Mono, Noto_Sans_Arabic } from "nex
 import { NextIntlClientProvider } from "next-intl";
 import { Analytics } from "@vercel/analytics/next";
 import enMessages from "@/messages/en.json";
+import AdSenseProvider from "@/components/ads/AdSenseProvider";
+import AdSenseScript from "@/components/ads/AdSenseScript";
+import { shouldLoadAdSenseScript } from "@/lib/ads/config";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -145,14 +148,17 @@ export default function RootLayout({
           name="description"
           content="Faizan Shaikh — React Native & Flutter developer building iOS, Android, and web apps for clients across India, Oman and the Gulf."
         />
+        <AdSenseScript />
       </head>
       <body
         className={`${orbitron.variable} ${shareTech.variable} ${jetbrainsMono.variable} ${notoSansArabic.variable} antialiased`}
         suppressHydrationWarning
       >
-        <NextIntlClientProvider locale="en" messages={enMessages}>
-          {children}
-        </NextIntlClientProvider>
+        <AdSenseProvider active={shouldLoadAdSenseScript()}>
+          <NextIntlClientProvider locale="en" messages={enMessages}>
+            {children}
+          </NextIntlClientProvider>
+        </AdSenseProvider>
         <Analytics />
       </body>
     </html>

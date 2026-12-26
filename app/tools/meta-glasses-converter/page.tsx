@@ -5,6 +5,7 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import CustomCursor from "@/components/ui/custom-cursor";
+import AdContainer from "@/components/ads/AdContainer";
 
 export const metadata: Metadata = {
   title: "Meta Glasses Photo Converter | Dev Tools",
@@ -34,6 +35,7 @@ export default function MetaGlassesConverterPage() {
           className="flex-1 w-full min-h-[calc(100vh-8rem)] border-0"
           allow="clipboard-write"
         />
+        <AdContainer placement="toolDetail" className="py-8 sm:py-10" />
       </main>
       <Footer />
     </>

@@ -8,6 +8,7 @@ import CustomCursor from "@/components/ui/custom-cursor";
 import MeshBackground from "@/components/ui/mesh-background";
 import SectionHeading from "@/components/ui/section-heading";
 import CyberCard from "@/components/ui/cyber-card";
+import AdContainer from "@/components/ads/AdContainer";
 
 export const metadata: Metadata = {
   title: "Dev Tools | Mohammad Faizan Shaikh",
@@ -129,6 +130,8 @@ export default function ToolsPage() {
               }
               subtitle="Utilities I use while building — now available in the browser."
             />
+
+            <AdContainer placement="toolsList" className="mb-10 px-0 sm:mb-12 sm:px-0" />
 
             <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
               {tools.map((tool) => (
