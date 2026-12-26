@@ -7,6 +7,7 @@ import ScrollProgress from "@/components/ui/scroll-progress";
 import CustomCursor from "@/components/ui/custom-cursor";
 import MeshBackground from "@/components/ui/mesh-background";
 import GpaConverterTool from "@/components/tools/gpa-converter";
+import AdContainer from "@/components/ads/AdContainer";
 
 export const metadata: Metadata = {
   title: "SGPA / CGPA Converter | Dev Tools",
@@ -32,6 +33,7 @@ export default function GpaConverterPage() {
           </Link>
         </div>
         <GpaConverterTool />
+        <AdContainer placement="toolDetail" className="pb-12 sm:pb-16" />
       </main>
       <Footer />
     </>

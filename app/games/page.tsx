@@ -8,6 +8,7 @@ import CustomCursor from "@/components/ui/custom-cursor";
 import MeshBackground from "@/components/ui/mesh-background";
 import SectionHeading from "@/components/ui/section-heading";
 import CyberCard from "@/components/ui/cyber-card";
+import AdContainer from "@/components/ads/AdContainer";
 
 const pageUrl = "https://www.faizanshaikh.dev/games";
 
@@ -55,6 +56,8 @@ export default function GamesPage() {
               }
               subtitle="Short browser games built into the portfolio."
             />
+
+            <AdContainer placement="gamesList" className="mb-10 px-0 sm:mb-12 sm:px-0" />
 
             <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
               {games.map((game) => (

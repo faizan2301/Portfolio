@@ -3,6 +3,7 @@ import Footer from "@/components/footer";
 import ScrollProgress from "@/components/ui/scroll-progress";
 import CustomCursor from "@/components/ui/custom-cursor";
 import MeshBackground from "@/components/ui/mesh-background";
+import ToolsDetailAd from "@/components/ads/ToolsDetailAd";
 
 export default function ColorUiToolsLayout({
   children,
@@ -15,7 +16,10 @@ export default function ColorUiToolsLayout({
       <ScrollProgress />
       <CustomCursor />
       <Navbar />
-      <main className="min-h-screen pt-16 sm:pt-20">{children}</main>
+      <main className="min-h-screen pt-16 sm:pt-20">
+        {children}
+        <ToolsDetailAd />
+      </main>
       <Footer />
     </>
   );

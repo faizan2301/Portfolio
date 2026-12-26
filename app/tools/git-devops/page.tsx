@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/ui/section-heading";
 import CyberCard from "@/components/ui/cyber-card";
 import { GIT_DEVOPS_TOOLS } from "@/lib/tools/git-devops/catalog";
+import AdContainer from "@/components/ads/AdContainer";
 
 export const metadata: Metadata = {
   title: "Git & DevOps Tools | Dev Tools",
@@ -36,6 +37,8 @@ export default function GitDevopsToolsHubPage() {
           }
           subtitle="Ignore files, commits, changelogs, READMEs, branches, tags, and YAML validation."
         />
+
+        <AdContainer placement="toolsCategoryList" className="mb-10 px-0 sm:mb-12 sm:px-0" />
 
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
           {GIT_DEVOPS_TOOLS.map((tool) => (

@@ -50,6 +50,9 @@ cp .env.example .env
 | `CONTACT_FROM_EMAIL` | Yes | Sender address on your **verified** Resend domain (e.g. `Portfolio <hello@faizanshaikh.dev>`) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Yes | Cloudflare Turnstile site key |
 | `TURNSTILE_SECRET_KEY` | Yes | Cloudflare Turnstile secret key |
+| `ADSENSE_CLIENT` | For AdSense review | Publisher ID (`ca-pub-…`) from AdSense |
+| `ADSENSE_ENABLED` | No | Keep `false` until AdSense approves the site |
+| `ADSENSE_SLOT_*` | After approval | Manual display ad unit IDs from AdSense |
 
 > Use a verified domain address for `CONTACT_FROM_EMAIL`. `onboarding@resend.dev` only allows sending to your Resend account email.
 

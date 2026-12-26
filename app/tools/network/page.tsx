@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import SectionHeading from "@/components/ui/section-heading";
 import CyberCard from "@/components/ui/cyber-card";
 import { NETWORK_TOOLS } from "@/lib/tools/network/catalog";
+import AdContainer from "@/components/ads/AdContainer";
 
 export const metadata: Metadata = {
   title: "Network Tools | Dev Tools",
@@ -36,6 +37,8 @@ export default function NetworkToolsHubPage() {
           }
           subtitle="Status codes, MIME types, DNS, IP intel, user agents, and URL anatomy."
         />
+
+        <AdContainer placement="toolsCategoryList" className="mb-10 px-0 sm:mb-12 sm:px-0" />
 
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-6">
           {NETWORK_TOOLS.map((tool) => (
