@@ -6,7 +6,17 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.faizanshaikh.dev/games</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://www.faizanshaikh.dev/games/flag</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.faizanshaikh.dev/games/wordle</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

@@ -131,7 +131,7 @@ export default function Navbar() {
 
   const isLinkActive = (href: string) => {
     if (href === "/tools") return isTools;
-    if (href === "/games/flag") return isPlay;
+    if (href === "/games") return isPlay;
     if (!isHome) return false;
     return activeSection === href.substring(1);
   };
@@ -144,7 +144,7 @@ export default function Navbar() {
       hash: link.href,
     })),
     { name: t("tools"), href: "/tools", isRoute: true as const, hash: "/tools" },
-    { name: t("play"), href: "/games/flag", isRoute: true as const, hash: "/games/flag" },
+    { name: t("play"), href: "/games", isRoute: true as const, hash: "/games" },
   ];
 
   return (
