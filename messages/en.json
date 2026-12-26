@@ -269,6 +269,12 @@
     "body": "A new flag every round. Six attempts to name the country.",
     "cta": "Play game"
   },
+  "wordle": {
+    "badge": "// Word puzzle",
+    "title": "Unlimited Wordle",
+    "body": "Guess the hidden 5-letter word in six tries. New puzzle whenever you want.",
+    "cta": "Play Wordle"
+  },
   "footer": {
     "tagline": "Frontend Engineer & Mobile Developer crafting seamless digital experiences.",
     "quickLinks": "Quick Links",
