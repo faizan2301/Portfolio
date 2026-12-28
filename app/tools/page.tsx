@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Braces, Clock, Code2, Coffee, GitBranch, Glasses, GraduationCap, Layers, Network, Palette, Smartphone } from "lucide-react";
+import { ArrowRight, Braces, Clock, Code2, Coffee, GitBranch, Glasses, GraduationCap, Heart, Layers, Network, Palette, Smartphone } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ScrollProgress from "@/components/ui/scroll-progress";
@@ -13,7 +13,7 @@ import AdContainer from "@/components/ads/AdContainer";
 export const metadata: Metadata = {
   title: "Dev Tools | Mohammad Faizan Shaikh",
   description:
-    "Free developer & student utilities — JSON, mobile, date/time, color/UI, Git/DevOps, RN/Flutter, and network tools.",
+    "Free developer & student utilities — JSON, mobile, date/time, color/UI, Git/DevOps, RN/Flutter, network tools, and a wedding invitation maker.",
 };
 
 const tools = [
@@ -102,6 +102,14 @@ const tools = [
       "HTTP status codes, MIME types, DNS lookup, IP geolocation, user-agent parser, and URL parser.",
     href: "/tools/network",
     icon: Network,
+    status: "online" as const,
+  },
+  {
+    name: "Wedding Invitation",
+    description:
+      "Build a floral wedding invitation, preview it live, and publish a shareable link.",
+    href: "/tools/wedding-invite",
+    icon: Heart,
     status: "online" as const,
   },
 ];

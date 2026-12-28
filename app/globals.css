@@ -133,6 +133,24 @@ h1, h2, h3, h4 {
   letter-spacing: 0.05em;
 }
 
+.invite-theme h1,
+.invite-theme h2,
+.invite-theme h3,
+.invite-theme h4 {
+  font-family: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+body.invite-route {
+  cursor: auto;
+  background: #f3e6da;
+}
+
+body.invite-route::after {
+  display: none;
+}
+
 /* ─── Arabic / RTL ─── */
 html.locale-ar body {
   font-family: var(--font-arabic), "Noto Sans Arabic", system-ui, sans-serif;
