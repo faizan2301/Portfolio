@@ -10,11 +10,15 @@
   },
   "dependencies": {
     "@marsidev/react-turnstile": "^1.5.4",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.25",
     "js-yaml": "^5.2.3",
     "lucide-react": "^0.556.0",
+    "motion": "^15.0.3",
+    "nanoid": "^6.0.2",
     "next": "16.0.7",
     "next-intl": "^4.13.4",
     "qrcode": "^1.5.4",
@@ -22,7 +26,7 @@
     "react-dom": "19.2.0",
     "resend": "^6.18.1",
     "tailwind-merge": "^3.4.0",
-    "zod": "^4.4.3"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -33,6 +37,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.0.7",
+    "supabase": "^3.8.0",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

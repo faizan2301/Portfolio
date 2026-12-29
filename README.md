@@ -53,6 +53,9 @@ cp .env.example .env
 | `ADSENSE_CLIENT` | For AdSense review | Publisher ID (`ca-pub-…`) from AdSense |
 | `ADSENSE_ENABLED` | No | Keep `false` until AdSense approves the site |
 | `ADSENSE_SLOT_*` | After approval | Manual display ad unit IDs from AdSense |
+| `NEXT_PUBLIC_SUPABASE_URL` | For Supabase | Project URL |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | For Supabase | Publishable key |
+| `SUPABASE_SECRET_KEY` | Server-only, optional | Secret key; never expose in client code |
 
 > Use a verified domain address for `CONTACT_FROM_EMAIL`. `onboarding@resend.dev` only allows sending to your Resend account email.
 
