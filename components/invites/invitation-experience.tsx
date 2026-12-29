@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { motion } from "framer-motion";
 import InviteGate from "@/components/invites/invite-gate";
 import InviteGlitter from "@/components/invites/invite-glitter";
+import InviteNasheed, { type InviteNasheedHandle } from "@/components/invites/invite-nasheed";
 import {
   useCoarsePointer,
   useInvitePointer,
@@ -138,6 +139,7 @@ export default function InvitationExperience({
   className,
 }: InvitationExperienceProps) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const nasheedRef = useRef<InviteNasheedHandle>(null);
   const reducedMotion = usePrefersReducedMotion();
   const coarsePointer = useCoarsePointer();
   const [phase, setPhase] = useState<GatePhase>("closed");
@@ -186,6 +188,7 @@ export default function InvitationExperience({
   }, [phase]);
 
   const openInvitation = () => {
+    nasheedRef.current?.play();
     if (reducedMotion) {
       setPhase("open");
       return;
@@ -210,10 +213,8 @@ export default function InvitationExperience({
         ["--invite-accent" as string]: look.accent,
         ["--invite-glow-color" as string]: look.glow,
         ["--invite-shine" as string]: look.shine,
-        ["--invite-gate-flood-inner" as string]:
-          theme === "ivory" ? "rgba(255,250,241,0.7)" : "rgba(246, 237, 217, 0.58)",
-        ["--invite-gate-flood-mid" as string]:
-          theme === "ivory" ? "rgba(154,115,64,0.18)" : "rgba(212, 180, 131, 0.2)",
+        ["--invite-gate-flood-inner" as string]: look.floodInner,
+        ["--invite-gate-flood-mid" as string]: look.floodMid,
       }}
     >
       <div
@@ -517,6 +518,8 @@ export default function InvitationExperience({
           onOpen={openInvitation}
         />
       ) : null}
+
+      <InviteNasheed ref={nasheedRef} look={look} cardRef={cardRef} visible={opened} />
     </div>
   );
 }
