@@ -144,10 +144,6 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <meta
-          name="description"
-          content="Faizan Shaikh — React Native & Flutter developer building iOS, Android, and web apps for clients across India, Oman and the Gulf."
-        />
         <AdSenseScript />
       </head>
       <body
