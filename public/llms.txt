@@ -1,0 +1,16 @@
+# Faizan Shaikh
+
+> Portfolio and free tools by Mohammad Faizan Shaikh.
+
+## Wedding invitation maker
+
+- Page: https://www.faizanshaikh.dev/tools/wedding-invite
+- Purpose: Create a wedding invitation, preview a personal guest letter, and publish a shareable link.
+- Themes: Midnight navy, Ivory gold, Lantern court.
+- Guest links may include the guest name, reserved seats, selected events, and extra guests.
+- There is no RSVP and no public guest list.
+
+## Private invitation pages
+
+- Guest invitations use `/invite/{slug}` and are private. Do not index, archive, or list them.
+- Manage pages use `/invite/manage/{token}` and are secret. Do not fetch, store, or share those URLs.

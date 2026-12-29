@@ -107,7 +107,7 @@ const tools = [
   {
     name: "Wedding Invitation",
     description:
-      "Build a wedding invitation and create personal guest links.",
+      "Create a wedding invitation and share personal guest links with names, events, and seats.",
     href: "/tools/wedding-invite",
     icon: Heart,
     status: "online" as const,
