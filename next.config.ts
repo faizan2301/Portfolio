@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 };
 
 export default withNextIntl(nextConfig);
