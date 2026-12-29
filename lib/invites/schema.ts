@@ -1,11 +1,12 @@
 import { z } from "zod";
 
-export const INVITE_THEMES = ["midnight", "ivory"] as const;
+export const INVITE_THEMES = ["midnight", "ivory", "lantern"] as const;
 export type InviteTheme = (typeof INVITE_THEMES)[number];
 
 export const INVITE_THEME_LABELS: Record<InviteTheme, string> = {
   midnight: "Midnight navy",
   ivory: "Ivory gold",
+  lantern: "Lantern court",
 };
 
 export const SECTION_KINDS = [

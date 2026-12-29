@@ -187,7 +187,7 @@ export default function WeddingInviteTool() {
         <p className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
           Invitation theme
         </p>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid gap-2 sm:grid-cols-3">
           {INVITE_THEMES.map((theme) => {
             const selected = draft.theme === theme;
             return (

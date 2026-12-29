@@ -153,6 +153,11 @@ body.invite-route.invite-route-ivory {
   color: #3a2c1c;
 }
 
+body.invite-route.invite-route-lantern {
+  background: #141a2e;
+  color: #f4e8d4;
+}
+
 body.invite-route::after {
   display: none;
 }
@@ -178,6 +183,15 @@ body.invite-route::after {
   --invite-shine: rgba(154, 115, 64, 0.2);
   --invite-gate-flood-inner: rgba(255, 250, 241, 0.7);
   --invite-gate-flood-mid: rgba(154, 115, 64, 0.18);
+}
+
+.invite-theme[data-invite-theme="lantern"] {
+  --invite-page: #141a2e;
+  --invite-accent: #d4b06a;
+  --invite-glow-color: rgba(212, 176, 106, 0.22);
+  --invite-shine: rgba(232, 180, 184, 0.18);
+  --invite-gate-flood-inner: rgba(244, 232, 212, 0.52);
+  --invite-gate-flood-mid: rgba(212, 176, 106, 0.22);
 }
 
 .invite-gate {

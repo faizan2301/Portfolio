@@ -47,6 +47,21 @@ export const THEME_ASSETS: Record<InviteTheme, InviteAssetMap> = {
     gateLeft: "/invites/ivory/gate-left.jpg",
     gateRight: "/invites/ivory/gate-right.jpg",
   },
+  lantern: {
+    cover: "/invites/lantern/cover-backdrop.jpg",
+    seal: "/invites/lantern/seal.png",
+    hero: "/invites/lantern/hero-backdrop.jpg",
+    letterPaper: "/invites/lantern/letter-paper.jpg",
+    letterBorder: "/invites/lantern/letter-border.png",
+    family: "/invites/lantern/family-scene.jpg",
+    eventFrame: "/invites/lantern/event-frame.png",
+    countdown: "/invites/lantern/countdown-backdrop.jpg",
+    closing: "/invites/lantern/closing-scene.jpg",
+    divider: "/invites/lantern/divider.png",
+    corner: "/invites/lantern/corner-flourish.png",
+    gateLeft: "/invites/lantern/gate-left.jpg",
+    gateRight: "/invites/lantern/gate-right.jpg",
+  },
 };
 
 export function inviteAssets(theme: InviteTheme = "midnight") {
@@ -56,4 +71,5 @@ export function inviteAssets(theme: InviteTheme = "midnight") {
 export const THEME_PAGE_BG: Record<InviteTheme, string> = {
   midnight: "#071221",
   ivory: "#f6efe2",
+  lantern: "#141a2e",
 };

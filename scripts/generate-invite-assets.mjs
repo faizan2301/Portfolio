@@ -6,7 +6,8 @@
  * Usage:
  *   node scripts/generate-invite-assets.mjs
  *   node scripts/generate-invite-assets.mjs --theme=ivory
- *   node scripts/generate-invite-assets.mjs --theme=ivory --only=cover-backdrop
+ *   node scripts/generate-invite-assets.mjs --theme=lantern
+ *   node scripts/generate-invite-assets.mjs --theme=lantern --only=cover-backdrop
  *   node scripts/generate-invite-assets.mjs --force
  *
  * GEMINI_API_KEY is read from .env and is never sent to the browser.
@@ -80,6 +81,36 @@ const THEMES = {
         "Single L-shaped corner flourish for the top-left of a card: antique-gold filigree, one ivory rose and sage-gold leaves, transparent background, ornament only, no text.",
       "gate-pair":
         "Front-facing closed ceremonial double gate filling the entire vertical frame, two matching flat cream wooden leaves meeting at a perfectly centered vertical antique-gold seam. Thin antique-gold inlay, delicate ivory rose and gold-leaf ornament painted along the outer edges, quiet lighter center panels so dark lettering can overlay later. Soft daylight, warm ivory grain. Flat stationery illustration, not a 3D interior door, no palace architecture, no door frames, no hinges as the main subject, no mirrors, no lanterns, no medallion, no people, no text. The left leaf occupies the left half and the right leaf occupies the right half.",
+    },
+  },
+  lantern: {
+    dir: "lantern",
+    style:
+      "Fine-art wedding stationery illustration combining original Arabian and Persian courtyard architecture with a Japanese twist: deep indigo #141a2e, lapis tile, warm gold #d4b06a, sandstone, washi paper, sakura blush, and dusk lantern light. Elegant South Asian Muslim wedding aesthetic without copying any existing invitation brand. Photoreal-painterly, rich texture, no logos, no watermarks, no signatures, no readable text, no letters, no numbers, no calligraphy that forms words.",
+    prompts: {
+      "cover-backdrop":
+        "Vertical invitation cover background. A tall closed indigo invitation card filling the frame, thin gold geometric border inspired by Persian tile and Japanese lattice, faint mashrabiya pattern and a few sakura petals in the corners. Keep the center mostly dark and uncluttered so ivory lettering can sit on top. No palace doors, no mirrors, no people.",
+      seal: "Isolated round wax seal in warm gold, embossed eight-point geometric star with a tiny sakura and crescent motif, slightly metallic, photographed from above, centered, generous empty space around the seal. Transparent background. No initials, no letters.",
+      "hero-backdrop":
+        "Vertical hero background: dusk indigo courtyard garden with a quiet reflecting pool, Persian-style pointed arches in the distance, Japanese stone lanterns, cherry blossoms and pomegranate branches. Darker at the top and bottom so names can overlay. Original architecture, no palace doors, no mirrors, no people, no text.",
+      "letter-paper":
+        "Close-up of warm washi handmade paper filling the entire frame for a wedding letter, faint indigo fibers and gold flecks, very subtle indigo vignette at the edges, flat even lighting, empty writing space. No architecture, no arches, no lanterns, no flowers, no desk, no torn edges, no lines, no watermarks, no text.",
+      "letter-border":
+        "Decorative rectangular frame only: thin gold line border mixing Persian arabesque corners with Japanese lattice and a few sakura blossoms, fully transparent interior and transparent outer margin. Clean empty center, no glitter, no speckles, no dust. Portrait orientation. No text, no center artwork.",
+      "family-scene":
+        "Vertical dusk indigo festive scene: hanging brass lanterns, mashrabiya lattice along the sides, Persian floral tile and sakura branches, a quieter darker center for family names. No people, no palace doors, no mirrors, no readable banners.",
+      "event-frame":
+        "Ornate portrait event-card frame filling the image: thin gold Persian arabesque border mixed with Japanese lattice, small sakura only in the four corners, and a small hanging lantern motif confined to the top edge. The center 70 percent must be empty clean deep indigo #141a2e with no arches, no courtyard, no columns, no hanging lanterns over the middle, and no scenery. Transparent outside the frame. No glitter, no speckles, no text.",
+      "countdown-backdrop":
+        "Full-bleed wide banner filling every edge of the frame: deep indigo night sky with scattered gold stars, distant Persian arches and Japanese tiled roofs along the left and right sides, a dark reflecting pool, small brass lanterns, and tiny sakura along the lower edge. Dark enough in the center for a countdown overlay. No cream paper, no torn paper, no white border, no picture frame, no numbers, no text.",
+      "closing-scene":
+        "Vertical closing scene on a deep indigo dusk background: two warm-gold wedding rings resting on indigo silk beside a brass lantern, sakura and pomegranate blossoms along the lower edge, darker empty upper area for a closing dua. No cream paper surround, no names, no engraving letters, no people.",
+      divider:
+        "Horizontal ornamental divider: a slim gold line with a tiny central eight-point star, two sakura blossoms and small indigo leaves, transparent background, isolated ornament, no text.",
+      "corner-flourish":
+        "Single L-shaped corner flourish for the top-left of a card: gold Persian arabesque, Japanese lattice, one sakura blossom and indigo leaves, transparent background, ornament only, no text.",
+      "gate-pair":
+        "Front-facing closed ceremonial double screen filling the entire vertical frame, two matching indigo mashrabiya lattice leaves meeting at a perfectly centered vertical gold seam. Thin gold inlay, Persian geometric carving with a few sakura branches along the outer edges, quiet darker center panels so ivory lettering can overlay later. Dusk lantern light, rich indigo wood grain. Flat stationery illustration of lattice screens, not palace doors, no mirrors, no medallion, no people, no text. The left leaf occupies the left half and the right leaf occupies the right half.",
     },
   },
 };
@@ -255,7 +286,7 @@ async function main() {
   const { force, only, theme } = parseArgs(process.argv.slice(2));
   const themeConfig = THEMES[theme];
   if (!themeConfig) {
-    console.error("Unknown theme. Use --theme=midnight or --theme=ivory.");
+    console.error("Unknown theme. Use --theme=midnight, --theme=ivory, or --theme=lantern.");
     process.exit(1);
   }
 

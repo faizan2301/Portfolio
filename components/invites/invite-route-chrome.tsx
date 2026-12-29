@@ -11,6 +11,7 @@ export default function InviteRouteChrome() {
         document.querySelector("[data-invite-theme]")?.getAttribute("data-invite-theme") ??
         "midnight";
       document.body.classList.toggle("invite-route-ivory", theme === "ivory");
+      document.body.classList.toggle("invite-route-lantern", theme === "lantern");
     };
 
     applyTheme();
@@ -23,7 +24,7 @@ export default function InviteRouteChrome() {
 
     return () => {
       observer.disconnect();
-      document.body.classList.remove("invite-route", "invite-route-ivory");
+      document.body.classList.remove("invite-route", "invite-route-ivory", "invite-route-lantern");
     };
   }, []);
 
