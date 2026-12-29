@@ -1,5 +1,13 @@
 import { z } from "zod";
 
+export const INVITE_THEMES = ["midnight", "ivory"] as const;
+export type InviteTheme = (typeof INVITE_THEMES)[number];
+
+export const INVITE_THEME_LABELS: Record<InviteTheme, string> = {
+  midnight: "Midnight navy",
+  ivory: "Ivory gold",
+};
+
 export const SECTION_KINDS = [
   "blessing",
   "host",
@@ -83,6 +91,7 @@ export const inviteEventSchema = z.object({
 });
 
 export const inviteDataSchema = z.object({
+  theme: z.enum(INVITE_THEMES),
   groomName: z
     .string()
     .trim()
@@ -115,6 +124,7 @@ export const inviteDataSchema = z.object({
 });
 
 export const inviteDraftSchema = z.object({
+  theme: z.enum(INVITE_THEMES),
   groomName: z.string().max(60),
   brideName: z.string().max(60),
   groomParents: z.string().max(120),

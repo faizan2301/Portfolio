@@ -1,9 +1,11 @@
 import { uniqueEventSlug } from "./guest";
 import {
+  INVITE_THEMES,
   inviteDataSchema,
   inviteDraftSchema,
   type InviteData,
   type InviteDraft,
+  type InviteTheme,
 } from "./schema";
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -13,6 +15,10 @@ function asRecord(value: unknown): Record<string, unknown> | null {
 
 function asString(value: unknown): string {
   return typeof value === "string" ? value : "";
+}
+
+export function asInviteTheme(value: unknown): InviteTheme {
+  return INVITE_THEMES.includes(value as InviteTheme) ? (value as InviteTheme) : "midnight";
 }
 
 function normalizeEvents(value: unknown) {
@@ -43,6 +49,7 @@ function normalizeEvents(value: unknown) {
 export function normalizeInviteInput(raw: unknown) {
   const data = asRecord(raw) ?? {};
   return {
+    theme: asInviteTheme(data.theme),
     groomName: asString(data.groomName),
     brideName: asString(data.brideName),
     groomParents: asString(data.groomParents),

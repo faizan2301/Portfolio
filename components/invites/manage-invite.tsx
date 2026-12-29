@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import InvitationExperience from "@/components/invites/invitation-experience";
 import type { InviteData } from "@/lib/invites/schema";
+import { THEME_PAGE_BG } from "@/lib/invites/theme-assets";
+import { inviteLook } from "@/lib/invites/theme-look";
 
 export default function ManageInvite({
   token,
@@ -16,6 +18,7 @@ export default function ManageInvite({
   const [confirming, setConfirming] = useState(false);
   const [error, setError] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const look = inviteLook(data.theme);
 
   async function remove() {
     setDeleting(true);
@@ -38,10 +41,21 @@ export default function ManageInvite({
   }
 
   return (
-    <main className="min-h-screen bg-[#071221] px-3 py-8 sm:px-4 sm:py-10">
+    <main
+      className="min-h-screen px-3 py-8 sm:px-4 sm:py-10"
+      data-invite-theme={look.theme}
+      style={{ background: THEME_PAGE_BG[look.theme] }}
+    >
       <div className="mx-auto flex max-w-[480px] flex-col gap-6">
         <InvitationExperience data={data} preview />
-        <div className="rounded-2xl border border-[#d4b483]/40 bg-[#0d1b33] p-4 text-center text-[#f6edd9]">
+        <div
+          className="rounded-2xl border p-4 text-center"
+          style={{
+            borderColor: look.manageBorder,
+            background: look.managePanel,
+            color: look.manageInk,
+          }}
+        >
           <p className="text-sm">This private page can delete the invitation.</p>
           {confirming ? (
             <div className="mt-4 space-y-3">
@@ -49,7 +63,8 @@ export default function ManageInvite({
               <div className="flex justify-center gap-2">
                 <button
                   type="button"
-                  className="rounded-full border border-[#d4b483] px-4 py-2 text-xs uppercase tracking-[0.16em]"
+                  className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em]"
+                  style={{ borderColor: look.accent }}
                   onClick={() => setConfirming(false)}
                   disabled={deleting}
                 >
@@ -68,13 +83,18 @@ export default function ManageInvite({
           ) : (
             <button
               type="button"
-              className="mt-4 rounded-full border border-[#d4b483] px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#d4b483]"
+              className="mt-4 rounded-full border px-4 py-2 text-xs uppercase tracking-[0.16em]"
+              style={{ borderColor: look.accent, color: look.accent }}
               onClick={() => setConfirming(true)}
             >
               Delete invitation
             </button>
           )}
-          {error ? <p className="mt-3 text-sm text-[#f0b4ae]">{error}</p> : null}
+          {error ? (
+            <p className="mt-3 text-sm" style={{ color: look.error }}>
+              {error}
+            </p>
+          ) : null}
         </div>
       </div>
     </main>

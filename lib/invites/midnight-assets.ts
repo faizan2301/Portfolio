@@ -1,15 +1,3 @@
-export const MIDNIGHT_ASSETS = {
-  cover: "/invites/midnight/cover-backdrop.jpg",
-  seal: "/invites/midnight/seal.png",
-  hero: "/invites/midnight/hero-backdrop.jpg",
-  letterPaper: "/invites/midnight/letter-paper.jpg",
-  letterBorder: "/invites/midnight/letter-border.png",
-  family: "/invites/midnight/family-scene.jpg",
-  eventFrame: "/invites/midnight/event-frame.png",
-  countdown: "/invites/midnight/countdown-backdrop.jpg",
-  closing: "/invites/midnight/closing-scene.jpg",
-  divider: "/invites/midnight/divider.png",
-  corner: "/invites/midnight/corner-flourish.png",
-  gateLeft: "/invites/midnight/gate-left.jpg",
-  gateRight: "/invites/midnight/gate-right.jpg",
-} as const;
+import { THEME_ASSETS } from "@/lib/invites/theme-assets";
+
+export const MIDNIGHT_ASSETS = THEME_ASSETS.midnight;
