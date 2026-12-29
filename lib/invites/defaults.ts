@@ -69,6 +69,7 @@ export function createDefaultDraft(): InviteDraft {
   const nikah = newEvent("Nikah");
   const walima = newEvent("Walima", [nikah.slug]);
   return {
+    theme: "midnight",
     groomName: "",
     brideName: "",
     groomParents: "",

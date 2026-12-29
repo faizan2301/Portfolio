@@ -19,6 +19,7 @@ type InviteGlitterProps = {
   hostRef: RefObject<HTMLElement | null>;
   enabled: boolean;
   trail: boolean;
+  color?: string;
 };
 
 function spawnAmbient(width: number, height: number): Particle {
@@ -51,7 +52,12 @@ function spawnTrail(x: number, y: number): Particle {
   };
 }
 
-export default function InviteGlitter({ hostRef, enabled, trail }: InviteGlitterProps) {
+export default function InviteGlitter({
+  hostRef,
+  enabled,
+  trail,
+  color = "246, 226, 176",
+}: InviteGlitterProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -122,7 +128,7 @@ export default function InviteGlitter({ hostRef, enabled, trail }: InviteGlitter
           ? 1 - particle.life / particle.maxLife
           : 0.55 + Math.sin(particle.twinkle) * 0.45;
         context.beginPath();
-        context.fillStyle = `rgba(246, 226, 176, ${Math.max(0, particle.alpha * fade)})`;
+        context.fillStyle = `rgba(${color}, ${Math.max(0, particle.alpha * fade)})`;
         context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
         context.fill();
       }
@@ -163,7 +169,7 @@ export default function InviteGlitter({ hostRef, enabled, trail }: InviteGlitter
       host.removeEventListener("pointermove", addTrail);
       host.removeEventListener("pointerdown", addBurst);
     };
-  }, [enabled, hostRef, trail]);
+  }, [color, enabled, hostRef, trail]);
 
   if (!enabled) return null;
 

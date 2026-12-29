@@ -148,6 +148,11 @@ body.invite-route {
   color: #f6edd9;
 }
 
+body.invite-route.invite-route-ivory {
+  background: #f6efe2;
+  color: #3a2c1c;
+}
+
 body.invite-route::after {
   display: none;
 }
@@ -158,12 +163,27 @@ body.invite-route::after {
   --invite-gx: 50%;
   --invite-gy: 40%;
   --invite-glow: 0;
+  --invite-page: #071221;
+  --invite-accent: #d4b483;
+  --invite-glow-color: rgba(212, 180, 131, 0.2);
+  --invite-shine: rgba(212, 180, 131, 0.16);
+  --invite-gate-flood-inner: rgba(246, 237, 217, 0.58);
+  --invite-gate-flood-mid: rgba(212, 180, 131, 0.2);
+}
+
+.invite-theme[data-invite-theme="ivory"] {
+  --invite-page: #f6efe2;
+  --invite-accent: #9a7340;
+  --invite-glow-color: rgba(154, 115, 64, 0.22);
+  --invite-shine: rgba(154, 115, 64, 0.2);
+  --invite-gate-flood-inner: rgba(255, 250, 241, 0.7);
+  --invite-gate-flood-mid: rgba(154, 115, 64, 0.18);
 }
 
 .invite-gate {
   perspective: 1400px;
   transform-style: preserve-3d;
-  background: #071221;
+  background: var(--invite-page, #071221);
 }
 
 .invite-gate-leaf {
@@ -217,8 +237,8 @@ body.invite-route::after {
   opacity: 0;
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(246, 237, 217, 0.58),
-    rgba(212, 180, 131, 0.2) 26%,
+    var(--invite-gate-flood-inner, rgba(246, 237, 217, 0.58)),
+    var(--invite-gate-flood-mid, rgba(212, 180, 131, 0.2)) 26%,
     transparent 62%
   );
 }
@@ -235,7 +255,7 @@ body.invite-route::after {
   opacity: var(--invite-glow);
   background: radial-gradient(
     180px circle at var(--invite-gx) var(--invite-gy),
-    rgba(212, 180, 131, 0.2),
+    var(--invite-glow-color, rgba(212, 180, 131, 0.2)),
     transparent 58%
   );
   transition: opacity 180ms ease;
@@ -256,8 +276,8 @@ body.invite-route::after {
   bottom: 1.4rem;
   width: 12px;
   height: 12px;
-  border-right: 1.5px solid #d4b483;
-  border-bottom: 1.5px solid #d4b483;
+  border-right: 1.5px solid var(--invite-accent, #d4b483);
+  border-bottom: 1.5px solid var(--invite-accent, #d4b483);
   transform: translateX(-50%) rotate(45deg);
   animation: invite-bob 2.4s ease-in-out infinite;
 }
@@ -269,7 +289,7 @@ body.invite-route::after {
   background: linear-gradient(
     115deg,
     transparent 28%,
-    rgba(212, 180, 131, 0.16) 48%,
+    var(--invite-shine, rgba(212, 180, 131, 0.16)) 48%,
     transparent 64%
   );
   background-size: 220% 100%;

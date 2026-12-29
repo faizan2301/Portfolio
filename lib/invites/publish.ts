@@ -4,6 +4,7 @@ import { inviteDataSchema, type InviteData, type InviteDraft } from "./schema";
 export function sanitizeInviteDraft(draft: InviteDraft): InviteData {
   return inviteDataSchema.parse(
     normalizeInviteInput({
+      theme: draft.theme,
       groomName: draft.groomName,
       brideName: draft.brideName,
       groomParents: draft.groomParents,

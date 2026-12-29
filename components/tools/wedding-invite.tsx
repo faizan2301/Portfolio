@@ -19,6 +19,8 @@ import { sanitizeInviteDraft } from "@/lib/invites/publish";
 import { ZodError } from "zod";
 import {
   DRAFT_STORAGE_KEY,
+  INVITE_THEME_LABELS,
+  INVITE_THEMES,
   SECTION_KINDS,
   SECTION_LABELS,
   type InviteDraft,
@@ -181,6 +183,30 @@ export default function WeddingInviteTool() {
 
   const editor = (
     <div className="space-y-5">
+      <div className="space-y-2">
+        <p className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
+          Invitation theme
+        </p>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {INVITE_THEMES.map((theme) => {
+            const selected = draft.theme === theme;
+            return (
+              <button
+                key={theme}
+                type="button"
+                className={cn(
+                  "border px-3 py-2 text-left font-label text-[10px] uppercase tracking-widest",
+                  selected ? "border-primary text-primary" : "border-border text-muted-foreground"
+                )}
+                onClick={() => setDraft((current) => ({ ...current, theme }))}
+              >
+                {INVITE_THEME_LABELS[theme]}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block space-y-1">
           <span className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">

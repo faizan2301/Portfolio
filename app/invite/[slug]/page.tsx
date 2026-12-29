@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import InvitationExperience from "@/components/invites/invitation-experience";
 import { parseGuestParams } from "@/lib/invites/guest";
 import { getInviteBySlug } from "@/lib/invites/load";
+import { THEME_PAGE_BG } from "@/lib/invites/theme-assets";
 
 export const dynamic = "force-dynamic";
 
@@ -31,7 +32,7 @@ export default async function PublicInvitePage({ params, searchParams }: Props) 
   const guest = parseGuestParams(await searchParams);
 
   return (
-    <main className="min-h-screen bg-[#071221]">
+    <main className="min-h-screen" style={{ background: THEME_PAGE_BG[invite.theme] }} data-invite-theme={invite.theme}>
       <InvitationExperience data={invite} guest={guest} />
     </main>
   );
