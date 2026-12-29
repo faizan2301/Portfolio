@@ -31,7 +31,7 @@ export default async function PublicInvitePage({ params, searchParams }: Props) 
   const guest = parseGuestParams(await searchParams);
 
   return (
-    <main className="min-h-screen bg-[#3a221c] px-3 py-6 sm:px-4 sm:py-10">
+    <main className="min-h-screen bg-[#071221]">
       <InvitationExperience data={invite} guest={guest} />
     </main>
   );

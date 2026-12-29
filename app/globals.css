@@ -144,11 +144,181 @@ h1, h2, h3, h4 {
 
 body.invite-route {
   cursor: auto;
-  background: #3a221c;
+  background: #071221;
+  color: #f6edd9;
 }
 
 body.invite-route::after {
   display: none;
+}
+
+.invite-theme {
+  --invite-px: 0;
+  --invite-py: 0;
+  --invite-gx: 50%;
+  --invite-gy: 40%;
+  --invite-glow: 0;
+}
+
+.invite-gate {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  background: #071221;
+}
+
+.invite-gate-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 0 28px rgba(0, 0, 0, 0.35);
+}
+
+.invite-gate-art {
+  position: absolute;
+  inset: -10px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translate3d(calc(var(--invite-px) * 7px), calc(var(--invite-py) * 5px), 0);
+}
+
+.invite-gate-leaf-left {
+  left: 0;
+  transform-origin: left center;
+}
+
+.invite-gate-leaf-right {
+  right: 0;
+  transform-origin: right center;
+}
+
+.invite-gate-copy {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  min-height: inherit;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 2.4rem;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 8px 24px rgba(7, 18, 33, 0.55);
+}
+
+.invite-gate-flood {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(246, 237, 217, 0.58),
+    rgba(212, 180, 131, 0.2) 26%,
+    transparent 62%
+  );
+}
+
+.invite-gate.is-opening .invite-gate-flood {
+  animation: invite-flood 1.45s ease forwards;
+}
+
+.invite-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 44;
+  pointer-events: none;
+  opacity: var(--invite-glow);
+  background: radial-gradient(
+    180px circle at var(--invite-gx) var(--invite-gy),
+    rgba(212, 180, 131, 0.2),
+    transparent 58%
+  );
+  transition: opacity 180ms ease;
+}
+
+.invite-parallax-bg {
+  position: absolute;
+  inset: -12px;
+  background-size: cover;
+  background-position: center;
+  transform: translate3d(calc(var(--invite-px) * 10px), calc(var(--invite-py) * 8px), 0) scale(1.05);
+  will-change: transform;
+}
+
+.invite-scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  width: 12px;
+  height: 12px;
+  border-right: 1.5px solid #d4b483;
+  border-bottom: 1.5px solid #d4b483;
+  transform: translateX(-50%) rotate(45deg);
+  animation: invite-bob 2.4s ease-in-out infinite;
+}
+
+.invite-event-shine {
+  position: absolute;
+  inset: 10% 12%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(212, 180, 131, 0.16) 48%,
+    transparent 64%
+  );
+  background-size: 220% 100%;
+  animation: invite-shine 7.5s ease-in-out infinite;
+}
+
+@keyframes invite-flood {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes invite-bob {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(45deg) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) rotate(45deg) translateY(6px);
+  }
+}
+
+@keyframes invite-shine {
+  0%,
+  100% {
+    background-position: 120% 0;
+  }
+  50% {
+    background-position: -20% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite-gate-leaf,
+  .invite-parallax-bg,
+  .invite-glow,
+  .invite-scroll-cue,
+  .invite-event-shine,
+  .invite-gate-flood {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* ─── Arabic / RTL ─── */

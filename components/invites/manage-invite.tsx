@@ -38,10 +38,10 @@ export default function ManageInvite({
   }
 
   return (
-    <main className="min-h-screen bg-[#3a221c] px-3 py-8 sm:px-4 sm:py-10">
-      <div className="mx-auto flex max-w-[430px] flex-col gap-6">
+    <main className="min-h-screen bg-[#071221] px-3 py-8 sm:px-4 sm:py-10">
+      <div className="mx-auto flex max-w-[480px] flex-col gap-6">
         <InvitationExperience data={data} preview />
-        <div className="rounded-2xl border border-[#e0cbb8] bg-[#fbf6ef] p-4 text-center text-[#5c4638]">
+        <div className="rounded-2xl border border-[#d4b483]/40 bg-[#0d1b33] p-4 text-center text-[#f6edd9]">
           <p className="text-sm">This private page can delete the invitation.</p>
           {confirming ? (
             <div className="mt-4 space-y-3">
@@ -49,7 +49,7 @@ export default function ManageInvite({
               <div className="flex justify-center gap-2">
                 <button
                   type="button"
-                  className="rounded-full border border-[#8a6a45] px-4 py-2 text-xs uppercase tracking-[0.16em]"
+                  className="rounded-full border border-[#d4b483] px-4 py-2 text-xs uppercase tracking-[0.16em]"
                   onClick={() => setConfirming(false)}
                   disabled={deleting}
                 >
@@ -68,13 +68,13 @@ export default function ManageInvite({
           ) : (
             <button
               type="button"
-              className="mt-4 rounded-full border border-[#8a3b32] px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#8a3b32]"
+              className="mt-4 rounded-full border border-[#d4b483] px-4 py-2 text-xs uppercase tracking-[0.16em] text-[#d4b483]"
               onClick={() => setConfirming(true)}
             >
               Delete invitation
             </button>
           )}
-          {error ? <p className="mt-3 text-sm text-[#8a3b32]">{error}</p> : null}
+          {error ? <p className="mt-3 text-sm text-[#f0b4ae]">{error}</p> : null}
         </div>
       </div>
     </main>
