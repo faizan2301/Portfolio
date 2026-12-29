@@ -144,7 +144,7 @@ h1, h2, h3, h4 {
 
 body.invite-route {
   cursor: auto;
-  background: #f3e6da;
+  background: #3a221c;
 }
 
 body.invite-route::after {

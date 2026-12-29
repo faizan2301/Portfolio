@@ -1,4 +1,5 @@
-import { inviteDataSchema, type InviteData } from "./schema";
+import { parseInviteData } from "./normalize";
+import type { InviteData } from "./schema";
 import { hashManageToken } from "./tokens";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -11,8 +12,7 @@ export async function getInviteBySlug(slug: string): Promise<InviteData | null> 
     .maybeSingle();
 
   if (error || !data) return null;
-  const parsed = inviteDataSchema.safeParse(data.data);
-  return parsed.success ? parsed.data : null;
+  return parseInviteData(data.data);
 }
 
 export async function getInviteByManageToken(token: string): Promise<InviteData | null> {
@@ -24,6 +24,5 @@ export async function getInviteByManageToken(token: string): Promise<InviteData 
     .maybeSingle();
 
   if (error || !data) return null;
-  const parsed = inviteDataSchema.safeParse(data.data);
-  return parsed.success ? parsed.data : null;
+  return parseInviteData(data.data);
 }

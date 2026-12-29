@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import InvitationCard from "@/components/invites/invitation-card";
+import InvitationExperience from "@/components/invites/invitation-experience";
 import type { InviteData } from "@/lib/invites/schema";
 
 export default function ManageInvite({
@@ -38,9 +38,9 @@ export default function ManageInvite({
   }
 
   return (
-    <main className="min-h-screen bg-[#f3e6da] px-3 py-8 sm:px-4 sm:py-10">
-      <div className="mx-auto flex max-w-[420px] flex-col gap-6">
-        <InvitationCard data={data} />
+    <main className="min-h-screen bg-[#3a221c] px-3 py-8 sm:px-4 sm:py-10">
+      <div className="mx-auto flex max-w-[430px] flex-col gap-6">
+        <InvitationExperience data={data} preview />
         <div className="rounded-2xl border border-[#e0cbb8] bg-[#fbf6ef] p-4 text-center text-[#5c4638]">
           <p className="text-sm">This private page can delete the invitation.</p>
           {confirming ? (

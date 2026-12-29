@@ -13,7 +13,7 @@ import { inviteFontClassName } from "@/components/invites/invite-fonts";
 export const metadata: Metadata = {
   title: "Wedding Invitation Maker | Dev Tools",
   description:
-    "Create a floral wedding invitation, preview it live, and publish a shareable link.",
+    "Create a wedding invitation and share personal guest links.",
 };
 
 export default function WeddingInvitePage() {

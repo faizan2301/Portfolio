@@ -2,23 +2,25 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Copy, Plus, Trash2 } from "lucide-react";
-import InvitationCard from "@/components/invites/invitation-card";
+import InvitationExperience from "@/components/invites/invitation-experience";
 import SectionHeading from "@/components/ui/section-heading";
 import CyberCard from "@/components/ui/cyber-card";
 import { CyberButton } from "@/components/ui/cyber-button";
 import {
-  browserUtcOffset,
+  BISMILLAH_TRANSLITERATION,
+  LEGACY_BLESSING_BODY,
   createDefaultDraft,
   newEvent,
   newSection,
 } from "@/lib/invites/defaults";
+import { buildGuestInviteUrl, parseGuestParams, uniqueEventSlug } from "@/lib/invites/guest";
+import { parseInviteDraft } from "@/lib/invites/normalize";
 import { sanitizeInviteDraft } from "@/lib/invites/publish";
 import { ZodError } from "zod";
 import {
   DRAFT_STORAGE_KEY,
   SECTION_KINDS,
   SECTION_LABELS,
-  inviteDraftSchema,
   type InviteDraft,
   type SectionKind,
 } from "@/lib/invites/schema";
@@ -60,21 +62,25 @@ export default function WeddingInviteTool() {
   const [error, setError] = useState("");
   const [publishing, setPublishing] = useState(false);
   const [published, setPublished] = useState<PublishResult | null>(null);
+  const [guestName, setGuestName] = useState("");
+  const [guestSeats, setGuestSeats] = useState(2);
+  const [guestExtra, setGuestExtra] = useState(0);
+  const [guestEvents, setGuestEvents] = useState<string[]>([]);
 
   useEffect(() => {
-    const offset = browserUtcOffset();
-    const fallback = createDefaultDraft(offset);
+    const fallback = createDefaultDraft();
     try {
       const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
       if (raw) {
-        const parsed = inviteDraftSchema.safeParse(JSON.parse(raw));
-        if (parsed.success) {
+        const parsed = parseInviteDraft(JSON.parse(raw));
+        if (parsed) {
           setDraft({
-            ...parsed.data,
-            events: parsed.data.events.map((event) => ({
-              ...event,
-              utcOffset: event.utcOffset || offset,
-            })),
+            ...parsed,
+            sections: parsed.sections.map((section) =>
+              section.kind === "blessing" && section.body.trim() === LEGACY_BLESSING_BODY
+                ? { ...section, body: BISMILLAH_TRANSLITERATION }
+                : section
+            ),
           });
           setReady(true);
           return;
@@ -92,14 +98,44 @@ export default function WeddingInviteTool() {
     localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
   }, [draft, ready]);
 
-  const previewData = useMemo(() => draft, [draft]);
+  useEffect(() => {
+    setGuestEvents(draft.events.map((event) => event.slug).filter(Boolean));
+  }, [draft.events]);
+
+  const previewGuest = useMemo(
+    () =>
+      parseGuestParams({
+        to: "Mrs. & Mr Guest Name",
+        seats: "2",
+        extra: "0",
+        events: draft.events.map((event) => event.slug).join(","),
+      }),
+    [draft.events]
+  );
+
+  const guestLink = published
+    ? buildGuestInviteUrl(published.publicUrl, {
+        to: guestName,
+        seats: guestSeats,
+        extra: guestExtra,
+        events: guestEvents,
+      })
+    : "";
 
   function updateEvent(id: string, patch: Partial<InviteDraft["events"][number]>) {
     setDraft((current) => ({
       ...current,
-      events: current.events.map((event) =>
-        event.id === id ? { ...event, ...patch } : event
-      ),
+      events: current.events.map((event) => {
+        if (event.id !== id) return event;
+        const next = { ...event, ...patch };
+        if (patch.title !== undefined && (!event.slug || event.slug === uniqueEventSlug(event.title, new Set()))) {
+          const used = new Set(
+            current.events.filter((item) => item.id !== id).map((item) => item.slug)
+          );
+          next.slug = uniqueEventSlug(patch.title, used, "event");
+        }
+        return next;
+      }),
     }));
   }
 
@@ -173,6 +209,52 @@ export default function WeddingInviteTool() {
           />
         </label>
       </div>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="block space-y-1">
+          <span className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
+            Groom’s parents
+          </span>
+          <input
+            className={fieldClass}
+            maxLength={120}
+            placeholder="Mr & Mrs …"
+            value={draft.groomParents}
+            onChange={(event) =>
+              setDraft((current) => ({ ...current, groomParents: event.target.value }))
+            }
+          />
+        </label>
+        <label className="block space-y-1">
+          <span className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
+            Bride’s parents
+          </span>
+          <input
+            className={fieldClass}
+            maxLength={120}
+            placeholder="Mr & Mrs …"
+            value={draft.brideParents}
+            onChange={(event) =>
+              setDraft((current) => ({ ...current, brideParents: event.target.value }))
+            }
+          />
+        </label>
+      </div>
+
+      <label className="block space-y-1">
+        <span className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
+          With the blessings of
+        </span>
+        <input
+          className={fieldClass}
+          maxLength={160}
+          placeholder="Optional elders or late family members"
+          value={draft.blessingsOf}
+          onChange={(event) =>
+            setDraft((current) => ({ ...current, blessingsOf: event.target.value }))
+          }
+        />
+      </label>
 
       <div className="space-y-3">
         <div className="flex flex-wrap items-end gap-2">
@@ -255,11 +337,17 @@ export default function WeddingInviteTool() {
           <CyberButton
             type="button"
             variant="outline"
-            disabled={draft.events.length >= 4}
+            disabled={draft.events.length >= 6}
             onClick={() =>
               setDraft((current) => ({
                 ...current,
-                events: [...current.events, newEvent(browserUtcOffset())],
+                events: [
+                  ...current.events,
+                  newEvent(
+                    current.events.length === 0 ? "Nikah" : "Walima",
+                    current.events.map((event) => event.slug)
+                  ),
+                ],
               }))
             }
           >
@@ -296,39 +384,53 @@ export default function WeddingInviteTool() {
               value={event.title}
               onChange={(e) => updateEvent(event.id, { title: e.target.value })}
             />
+            <input
+              className={fieldClass}
+              maxLength={40}
+              placeholder="Event key, e.g. nikah"
+              value={event.slug}
+              onChange={(e) =>
+                updateEvent(event.id, {
+                  slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""),
+                })
+              }
+            />
             <div className="grid gap-3 sm:grid-cols-2">
               <input
                 className={fieldClass}
-                maxLength={40}
-                placeholder="Date, e.g. Sunday, 23 July 2024"
+                maxLength={60}
+                placeholder="Date, e.g. Friday 8 January 2027"
                 value={event.date}
                 onChange={(e) => updateEvent(event.id, { date: e.target.value })}
               />
               <input
                 className={fieldClass}
-                maxLength={20}
-                placeholder="Time, e.g. 9:00 AM"
+                maxLength={40}
+                placeholder="Time, e.g. 5:00 pm, after Asr"
                 value={event.time}
                 onChange={(e) => updateEvent(event.id, { time: e.target.value })}
               />
             </div>
-            <label className="block space-y-1">
-              <span className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
-                UTC offset
-              </span>
-              <input
-                className={fieldClass}
-                maxLength={6}
-                value={event.utcOffset}
-                onChange={(e) => updateEvent(event.id, { utcOffset: e.target.value })}
-              />
-            </label>
             <input
               className={fieldClass}
               maxLength={160}
               placeholder="Venue"
               value={event.venue}
               onChange={(e) => updateEvent(event.id, { venue: e.target.value })}
+            />
+            <input
+              className={fieldClass}
+              maxLength={80}
+              placeholder="Dress code"
+              value={event.dressCode}
+              onChange={(e) => updateEvent(event.id, { dressCode: e.target.value })}
+            />
+            <textarea
+              className={cn(fieldClass, "min-h-16 resize-y")}
+              maxLength={280}
+              placeholder="Programme or notes"
+              value={event.notes}
+              onChange={(e) => updateEvent(event.id, { notes: e.target.value })}
             />
             <input
               className={fieldClass}
@@ -351,7 +453,7 @@ export default function WeddingInviteTool() {
 
   if (published) {
     const whatsapp = `https://wa.me/?text=${encodeURIComponent(
-      `You're invited. Open this wedding invitation: ${published.publicUrl}`
+      `You're invited. Open this wedding invitation: ${guestLink || published.publicUrl}`
     )}`;
 
     return (
@@ -364,7 +466,7 @@ export default function WeddingInviteTool() {
                 Invitation <span className="neon-text">ready</span>
               </>
             }
-            subtitle="Share the public link. Keep the manage link private."
+            subtitle="Share a personal guest link. Keep the manage link private."
           />
           <CyberCard hoverEffect={false} className="space-y-4">
             <div className="space-y-2">
@@ -388,11 +490,87 @@ export default function WeddingInviteTool() {
                 Save this manage link now. It is the only way to delete the invitation later.
               </p>
             </div>
+          </CyberCard>
+
+          <CyberCard hoverEffect={false} className="space-y-4">
+            <p className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
+              Personal guest link
+            </p>
+            <input
+              className={fieldClass}
+              maxLength={120}
+              placeholder="Guest name, e.g. Mrs. & Mr Madiha Riaz Ahmed Qureshi"
+              value={guestName}
+              onChange={(event) => setGuestName(event.target.value)}
+            />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="block space-y-1">
+                <span className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Seats
+                </span>
+                <input
+                  className={fieldClass}
+                  type="number"
+                  min={1}
+                  max={20}
+                  value={guestSeats}
+                  onChange={(event) => setGuestSeats(Number(event.target.value) || 1)}
+                />
+              </label>
+              <label className="block space-y-1">
+                <span className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
+                  Extra guests
+                </span>
+                <input
+                  className={fieldClass}
+                  type="number"
+                  min={0}
+                  max={10}
+                  value={guestExtra}
+                  onChange={(event) => setGuestExtra(Number(event.target.value) || 0)}
+                />
+              </label>
+            </div>
+            <div className="space-y-2">
+              <p className="font-label text-[10px] uppercase tracking-widest text-muted-foreground">
+                Invited events
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {draft.events.map((event) => {
+                  const checked = guestEvents.includes(event.slug);
+                  return (
+                    <button
+                      key={event.id}
+                      type="button"
+                      className={cn(
+                        "border px-3 py-1.5 font-label text-[10px] uppercase tracking-widest",
+                        checked
+                          ? "border-primary text-primary"
+                          : "border-border text-muted-foreground"
+                      )}
+                      onClick={() =>
+                        setGuestEvents((current) =>
+                          checked
+                            ? current.filter((item) => item !== event.slug)
+                            : [...current, event.slug]
+                        )
+                      }
+                    >
+                      {event.title || event.slug}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <input className={fieldClass} readOnly value={guestLink} />
+              <CopyButton value={guestLink} label="Copy" />
+            </div>
             <div className="flex flex-wrap gap-2">
               <CyberButton href={whatsapp} target="_blank" rel="noopener noreferrer">
                 Share on WhatsApp
               </CyberButton>
-              <CyberButton href={published.publicUrl} variant="outline">
+              <CyberButton href={guestLink || published.publicUrl} variant="outline">
                 Open invitation
               </CyberButton>
             </div>
@@ -412,7 +590,7 @@ export default function WeddingInviteTool() {
               Invitation <span className="neon-text">Maker</span>
             </>
           }
-          subtitle="Add or remove sections, preview the card, then publish a shareable link."
+          subtitle="Create the invitation, preview a personal guest letter, then publish a shareable link."
         />
 
         <div className="mb-4 flex gap-2 lg:hidden">
@@ -435,7 +613,7 @@ export default function WeddingInviteTool() {
         <div className="grid items-start gap-6 lg:grid-cols-2">
           <div className={cn(tab === "preview" && "hidden lg:block")}>{editor}</div>
           <div className={cn("lg:sticky lg:top-24", tab === "edit" && "hidden lg:block")}>
-            <InvitationCard data={previewData} />
+            <InvitationExperience data={draft} guest={previewGuest} preview />
           </div>
         </div>
       </div>

@@ -20,11 +20,6 @@ export const SECTION_LABELS: Record<SectionKind, string> = {
   custom: "Custom text",
 };
 
-const utcOffsetSchema = z
-  .string()
-  .trim()
-  .regex(/^[+-](?:0\d|1[0-4]):[0-5]\d$/, "Use a UTC offset like +04:00");
-
 const optionalHttpsUrl = z
   .string()
   .trim()
@@ -56,6 +51,12 @@ export const inviteSectionSchema = z.object({
 
 export const inviteEventSchema = z.object({
   id: z.string().trim().min(1).max(40),
+  slug: z
+    .string()
+    .trim()
+    .min(1, "Event key is required")
+    .max(40, "Event key must be at most 40 characters")
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a short event key like nikah or walima"),
   title: z
     .string()
     .trim()
@@ -65,19 +66,20 @@ export const inviteEventSchema = z.object({
     .string()
     .trim()
     .min(1, "Event date is required")
-    .max(40, "Event date must be at most 40 characters"),
+    .max(60, "Event date must be at most 60 characters"),
   time: z
     .string()
     .trim()
     .min(1, "Event time is required")
-    .max(20, "Event time must be at most 20 characters"),
-  utcOffset: utcOffsetSchema,
+    .max(40, "Event time must be at most 40 characters"),
   venue: z
     .string()
     .trim()
     .min(1, "Venue is required")
     .max(160, "Venue must be at most 160 characters"),
   mapsUrl: optionalHttpsUrl,
+  dressCode: z.string().trim().max(80, "Dress code must be at most 80 characters"),
+  notes: z.string().trim().max(280, "Event notes must be at most 280 characters"),
 });
 
 export const inviteDataSchema = z.object({
@@ -91,18 +93,33 @@ export const inviteDataSchema = z.object({
     .trim()
     .min(1, "Bride name is required")
     .max(60, "Bride name must be at most 60 characters"),
+  groomParents: z
+    .string()
+    .trim()
+    .max(120, "Groom parents must be at most 120 characters"),
+  brideParents: z
+    .string()
+    .trim()
+    .max(120, "Bride parents must be at most 120 characters"),
+  blessingsOf: z
+    .string()
+    .trim()
+    .max(160, "Blessings line must be at most 160 characters"),
   sections: z
     .array(inviteSectionSchema)
     .max(8, "You can add at most 8 extra sections"),
   events: z
     .array(inviteEventSchema)
     .min(1, "Add at least one event")
-    .max(4, "You can add at most 4 events"),
+    .max(6, "You can add at most 6 events"),
 });
 
 export const inviteDraftSchema = z.object({
   groomName: z.string().max(60),
   brideName: z.string().max(60),
+  groomParents: z.string().max(120),
+  brideParents: z.string().max(120),
+  blessingsOf: z.string().max(160),
   sections: z.array(
     z.object({
       id: z.string().max(40),
@@ -114,12 +131,14 @@ export const inviteDraftSchema = z.object({
   events: z.array(
     z.object({
       id: z.string().max(40),
+      slug: z.string().max(40),
       title: z.string().max(80),
-      date: z.string().max(40),
-      time: z.string().max(20),
-      utcOffset: z.string().max(6),
+      date: z.string().max(60),
+      time: z.string().max(40),
       venue: z.string().max(160),
       mapsUrl: z.string().max(300),
+      dressCode: z.string().max(80),
+      notes: z.string().max(280),
     })
   ),
 });
@@ -129,4 +148,4 @@ export type InviteEvent = z.infer<typeof inviteEventSchema>;
 export type InviteData = z.infer<typeof inviteDataSchema>;
 export type InviteDraft = z.infer<typeof inviteDraftSchema>;
 
-export const DRAFT_STORAGE_KEY = "wedding-invite-draft";
+export const DRAFT_STORAGE_KEY = "wedding-invite-draft-v2";

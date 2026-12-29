@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { normalizeInviteInput } from "@/lib/invites/normalize";
 import { inviteDataSchema } from "@/lib/invites/schema";
 import { createInviteSlug, createManageToken, hashManageToken } from "@/lib/invites/tokens";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -16,7 +17,7 @@ function originFrom(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const parsed = inviteDataSchema.safeParse(await request.json());
+    const parsed = inviteDataSchema.safeParse(normalizeInviteInput(await request.json()));
     if (!parsed.success) {
       return jsonError(parsed.error.issues[0]?.message || "Invalid invitation", 400);
     }

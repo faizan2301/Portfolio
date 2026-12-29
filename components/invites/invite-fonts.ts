@@ -1,4 +1,4 @@
-import { Cormorant_Garamond, Great_Vibes } from "next/font/google";
+import { Amiri, Cormorant_Garamond, Great_Vibes } from "next/font/google";
 
 export const inviteSerif = Cormorant_Garamond({
   subsets: ["latin"],
@@ -14,4 +14,11 @@ export const inviteScript = Great_Vibes({
   display: "swap",
 });
 
-export const inviteFontClassName = `${inviteSerif.variable} ${inviteScript.variable}`;
+export const inviteArabic = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-invite-arabic",
+  display: "swap",
+});
+
+export const inviteFontClassName = `${inviteSerif.variable} ${inviteScript.variable} ${inviteArabic.variable}`;

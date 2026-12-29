@@ -1,3 +1,4 @@
+import { BISMILLAH_ARABIC } from "@/lib/invites/defaults";
 import type { InviteData, InviteDraft } from "@/lib/invites/schema";
 import { cn } from "@/lib/utils";
 
@@ -56,9 +57,16 @@ export default function InvitationCard({ data, className }: InvitationCardProps)
 
           if (section.kind === "blessing") {
             return (
-              <div key={section.id} className="space-y-1">
-                <p className="text-lg tracking-[0.18em] text-[#8a6a45]">﷽</p>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#8a7564]">
+              <div key={section.id} className="space-y-2">
+                <p
+                  lang="ar"
+                  dir="rtl"
+                  className="px-1 text-[1.35rem] leading-relaxed text-[#8a6a45] sm:text-2xl"
+                  style={{ fontFamily: "var(--font-invite-arabic), serif" }}
+                >
+                  {BISMILLAH_ARABIC}
+                </p>
+                <p className="text-[11px] uppercase tracking-[0.18em] text-[#8a7564]">
                   {body}
                 </p>
               </div>
@@ -117,11 +125,6 @@ export default function InvitationCard({ data, className }: InvitationCardProps)
                 {[event.date.trim(), event.time.trim()].filter(Boolean).join(" · ") ||
                   "Date and time"}
               </p>
-              {event.utcOffset.trim() ? (
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#8a7564]">
-                  UTC {event.utcOffset}
-                </p>
-              ) : null}
               <p className="px-2 text-sm leading-relaxed">
                 {event.venue.trim() || "Venue"}
               </p>
