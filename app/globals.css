@@ -384,6 +384,40 @@ body:has(.invite-theme)::after {
   will-change: transform;
 }
 
+.invite-closing {
+  aspect-ratio: 1200 / 2133;
+}
+
+.invite-theme[data-invite-theme="ivory"] .invite-closing,
+.invite-theme[data-invite-theme="lantern"] .invite-closing {
+  aspect-ratio: 1530 / 2720;
+}
+
+.invite-closing-art {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+
+.invite-closing-copy {
+  position: absolute;
+  z-index: 10;
+  left: 11%;
+  right: 11%;
+  top: 33%;
+  width: auto;
+}
+
+.invite-theme[data-invite-theme="ivory"] .invite-closing-copy {
+  top: 24%;
+}
+
+.invite-theme[data-invite-theme="lantern"] .invite-closing-copy {
+  top: 7%;
+}
+
 .invite-scroll-cue {
   position: absolute;
   left: 50%;

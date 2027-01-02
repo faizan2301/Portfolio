@@ -495,14 +495,14 @@ export default function InvitationExperience({
           <InviteCountdown target={countdownTarget} look={look} backdrop={assets.countdown} />
         ) : null}
 
-        <section className="relative flex min-h-[560px] flex-col items-center overflow-hidden px-6 pb-24 pt-16 text-center">
+        <section className="invite-closing relative overflow-hidden text-center">
           <div
-            className="invite-parallax-bg"
+            className="invite-closing-art"
             style={{
               backgroundImage: `${look.closingOverlay}, url(${assets.closing})`,
             }}
           />
-          <InviteReveal className="invite-scene-copy relative z-10">
+          <InviteReveal className="invite-closing-copy invite-scene-copy">
             <div style={{ textShadow: look.sceneShadow }}>
               <p
                 lang="ar"
