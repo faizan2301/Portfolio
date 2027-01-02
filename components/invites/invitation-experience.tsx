@@ -92,7 +92,7 @@ function InviteCountdown({
 
   return (
     <section
-      className="relative overflow-hidden px-5 py-12 text-center"
+      className="relative overflow-hidden px-4 py-12 text-center"
       style={{
         color: look.sceneInk,
         backgroundImage: `${look.countdownOverlay}, url(${backdrop})`,
@@ -211,6 +211,8 @@ export default function InvitationExperience({
         color: look.ink,
         ["--invite-page" as string]: look.page,
         ["--invite-accent" as string]: look.accent,
+        ["--invite-scene-scrim" as string]: look.sceneScrim,
+        ["--invite-letter-paper" as string]: look.letterPaper,
         ["--invite-glow-color" as string]: look.glow,
         ["--invite-shine" as string]: look.shine,
         ["--invite-gate-flood-inner" as string]: look.floodInner,
@@ -235,7 +237,8 @@ export default function InvitationExperience({
             }}
           />
           <motion.div
-            className="relative z-10"
+            className="invite-scene-copy relative z-10"
+            style={{ textShadow: look.sceneShadow }}
             initial={false}
             animate={
               opened
@@ -259,7 +262,7 @@ export default function InvitationExperience({
               {hostLine}
             </p>
             <h1
-              className="mt-4 break-words text-[2.6rem] leading-tight"
+              className="mt-4 break-words text-[2.35rem] leading-tight sm:text-[2.6rem]"
               style={{ fontFamily: "var(--font-invite-script), cursive", color: look.sceneInk }}
             >
               {groom}
@@ -280,12 +283,12 @@ export default function InvitationExperience({
         <section className="px-3 py-6" style={{ background: look.page }}>
           <InviteReveal>
             <div
-              className="relative min-h-[960px] px-[26%] pb-64 pt-40 text-center"
+              className="invite-letter relative text-center"
               style={{
                 color: look.letterInk,
-                backgroundImage: `url(${assets.letterPaper})`,
-                backgroundSize: "100% 100%",
-                backgroundPosition: "center",
+                borderImageSource: `url(${assets.letterBorder})`,
+                backgroundColor: look.letterPaper,
+                backgroundImage: theme === "lantern" ? `url(${assets.letterPaper})` : undefined,
               }}
             >
               <div className="relative z-10 space-y-5">
@@ -293,7 +296,7 @@ export default function InvitationExperience({
                   A letter for
                 </p>
                 <h2
-                  className="break-words text-[1.85rem] leading-tight sm:text-[2.15rem]"
+                  className="break-words px-1 text-[1.7rem] leading-tight sm:text-[2.05rem]"
                   style={{ fontFamily: "var(--font-invite-script), cursive", color: look.letterInk }}
                 >
                   {guestName}
@@ -350,38 +353,40 @@ export default function InvitationExperience({
         </section>
 
         {(data.groomParents.trim() || data.brideParents.trim()) && (
-          <section className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden px-12 py-20 text-center">
+          <section className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden px-6 py-16 text-center">
             <div
               className="invite-parallax-bg"
               style={{
                 backgroundImage: `${look.familyOverlay}, url(${assets.family})`,
               }}
             />
-            <InviteReveal className="relative z-10">
-              <p className="text-[12px] uppercase tracking-[0.24em]" style={{ color: look.accent }}>
-                Our Families
-              </p>
-              <Divider src={assets.divider} />
-              {data.groomParents.trim() ? (
-                <div className="mt-4">
-                  <p className="text-[11px] uppercase tracking-[0.18em]" style={{ color: look.accent }}>
-                    The groom’s family
-                  </p>
-                  <p className="mt-2 break-words text-xl" style={{ color: look.sceneInk }}>
-                    {data.groomParents.trim()}
-                  </p>
-                </div>
-              ) : null}
-              {data.brideParents.trim() ? (
-                <div className="mt-6">
-                  <p className="text-[11px] uppercase tracking-[0.18em]" style={{ color: look.accent }}>
-                    The bride’s family
-                  </p>
-                  <p className="mt-2 break-words text-xl" style={{ color: look.sceneInk }}>
-                    {data.brideParents.trim()}
-                  </p>
-                </div>
-              ) : null}
+            <InviteReveal className="invite-scene-copy relative z-10">
+              <div style={{ textShadow: look.sceneShadow }}>
+                <p className="text-[12px] uppercase tracking-[0.24em]" style={{ color: look.accent }}>
+                  Our Families
+                </p>
+                <Divider src={assets.divider} />
+                {data.groomParents.trim() ? (
+                  <div className="mt-4">
+                    <p className="text-[11px] uppercase tracking-[0.18em]" style={{ color: look.accent }}>
+                      The groom’s family
+                    </p>
+                    <p className="mt-2 break-words text-xl" style={{ color: look.sceneInk }}>
+                      {data.groomParents.trim()}
+                    </p>
+                  </div>
+                ) : null}
+                {data.brideParents.trim() ? (
+                  <div className="mt-6">
+                    <p className="text-[11px] uppercase tracking-[0.18em]" style={{ color: look.accent }}>
+                      The bride’s family
+                    </p>
+                    <p className="mt-2 break-words text-xl" style={{ color: look.sceneInk }}>
+                      {data.brideParents.trim()}
+                    </p>
+                  </div>
+                ) : null}
+              </div>
             </InviteReveal>
           </section>
         )}
@@ -397,36 +402,54 @@ export default function InvitationExperience({
             <Divider src={assets.divider} />
           </InviteReveal>
           {events.map((event, index) => (
-            <InviteReveal key={event.id} delay={index * 0.08}>
+            <InviteReveal key={event.id} delay={index * 0.08} className="invite-event-slot">
               <article
-                className="relative mx-auto flex min-h-[420px] max-w-[360px] flex-col items-center justify-center overflow-hidden px-12 py-16"
+                className={cn(
+                  "invite-event relative mx-auto flex w-full max-w-[400px] flex-col items-center justify-center overflow-hidden text-center",
+                  (event.notes.trim() || event.mapsUrl.trim().startsWith("https://")) &&
+                    "invite-event-grow"
+                )}
                 style={{
                   backgroundImage: `url(${assets.eventFrame})`,
-                  backgroundSize: "100% 100%",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
                 }}
               >
                 <span className="invite-event-shine" aria-hidden="true" />
                 <h3
-                  className="relative z-10 text-[12px] uppercase tracking-[0.24em]"
+                  className="relative z-10 max-w-full break-words text-[12px] uppercase tracking-[0.18em]"
                   style={{ color: look.accent }}
                 >
                   {event.title.trim() || "Event"}
                 </h3>
-                <p
-                  className="relative z-10 mt-3 max-w-[15rem] text-base leading-snug tracking-wide"
-                  style={{ color: look.sceneInk }}
-                >
-                  {[event.date.trim(), event.time.trim()].filter(Boolean).join(" · ") ||
-                    "Date and time"}
-                </p>
-                <p className="relative z-10 mt-3 text-sm leading-relaxed" style={{ color: look.sceneMuted }}>
+                {event.date.trim() ? (
+                  <p
+                    className="relative z-10 mt-3 max-w-full break-words text-[0.95rem] leading-snug"
+                    style={{ color: look.sceneInk }}
+                  >
+                    {event.date.trim()}
+                  </p>
+                ) : null}
+                {event.time.trim() ? (
+                  <p
+                    className="relative z-10 mt-1 max-w-full break-words text-[0.95rem] leading-snug"
+                    style={{ color: look.sceneInk }}
+                  >
+                    {event.time.trim()}
+                  </p>
+                ) : null}
+                {!event.date.trim() && !event.time.trim() ? (
+                  <p
+                    className="relative z-10 mt-3 max-w-full break-words text-[0.95rem] leading-snug"
+                    style={{ color: look.sceneInk }}
+                  >
+                    Date and time
+                  </p>
+                ) : null}
+                <p className="relative z-10 mt-3 max-w-full break-words text-sm leading-relaxed" style={{ color: look.sceneMuted }}>
                   {event.venue.trim() || "Venue"}
                 </p>
                 {event.dressCode.trim() ? (
                   <p
-                    className="relative z-10 mt-3 text-xs uppercase tracking-[0.16em]"
+                    className="relative z-10 mt-3 max-w-full break-words text-xs uppercase tracking-[0.14em]"
                     style={{ color: look.accent }}
                   >
                     Dress code · {event.dressCode.trim()}
@@ -434,7 +457,7 @@ export default function InvitationExperience({
                 ) : null}
                 {event.notes.trim() ? (
                   <p
-                    className="relative z-10 mt-3 text-sm italic leading-relaxed"
+                    className="relative z-10 mt-3 max-w-full break-words text-sm italic leading-relaxed"
                     style={{ color: look.sceneMuted }}
                   >
                     {event.notes.trim()}
@@ -472,28 +495,30 @@ export default function InvitationExperience({
           <InviteCountdown target={countdownTarget} look={look} backdrop={assets.countdown} />
         ) : null}
 
-        <section className="relative flex min-h-[560px] flex-col items-center overflow-hidden px-14 pb-16 pt-20 text-center">
+        <section className="relative flex min-h-[560px] flex-col items-center overflow-hidden px-6 pb-24 pt-16 text-center">
           <div
             className="invite-parallax-bg"
             style={{
               backgroundImage: `${look.closingOverlay}, url(${assets.closing})`,
             }}
           />
-          <InviteReveal className="relative z-10">
-            <p
-              lang="ar"
-              dir="rtl"
-              className="text-lg leading-relaxed"
-              style={{ fontFamily: "var(--font-invite-arabic), serif", color: look.sceneInk }}
-            >
-              {CLOSING_DUA_ARABIC}
-            </p>
-            <p className="mt-4 text-sm italic" style={{ color: look.sceneMuted }}>
-              {CLOSING_DUA_TRANSLATION}
-            </p>
-            <p className="mt-6 text-sm italic" style={{ color: look.accent }}>
-              {closing}
-            </p>
+          <InviteReveal className="invite-scene-copy relative z-10">
+            <div style={{ textShadow: look.sceneShadow }}>
+              <p
+                lang="ar"
+                dir="rtl"
+                className="text-lg leading-relaxed"
+                style={{ fontFamily: "var(--font-invite-arabic), serif", color: look.sceneInk }}
+              >
+                {CLOSING_DUA_ARABIC}
+              </p>
+              <p className="mt-4 text-sm italic leading-relaxed" style={{ color: look.sceneInk }}>
+                {CLOSING_DUA_TRANSLATION}
+              </p>
+              <p className="mt-6 text-sm italic" style={{ color: look.accent }}>
+                {closing}
+              </p>
+            </div>
           </InviteReveal>
         </section>
       </div>
